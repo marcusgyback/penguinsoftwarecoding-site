@@ -36,7 +36,12 @@ footer a{color:var(--mut)}footer a:hover{color:var(--tx)}
 .gh img{width:132px;height:132px;border-radius:30px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 .gh h1{margin:0 0 6px;font-size:clamp(30px,4.5vw,46px);line-height:1.1}.gh .tag{color:var(--mut);margin-bottom:14px}
 .crumb{padding-top:22px;font-size:14px;color:var(--mut)}.crumb a{color:var(--mut)}
-.shots{display:flex;gap:16px;overflow-x:auto;padding:6px 0 18px;scroll-snap-type:x mandatory}
+.shotwrap{position:relative}
+.shots{display:flex;gap:16px;overflow-x:auto;padding:6px 0 6px;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none}
+.shots::-webkit-scrollbar{display:none}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(11,16,32,.85);color:var(--tx);font-size:26px;line-height:1;cursor:pointer;transition:opacity .15s,background .15s;backdrop-filter:blur(6px)}
+.arr:hover{background:var(--card);border-color:var(--ac)}
+.arr.prev{left:10px}.arr.next{right:10px}
 .shots img{height:420px;width:auto;border-radius:14px;border:1px solid var(--line);scroll-snap-align:start;flex:none}
 .shots.land img{height:300px}
 .two{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
