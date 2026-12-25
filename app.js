@@ -5,5 +5,5 @@ document.querySelectorAll('.shotwrap').forEach(function(w){
     var end=r.scrollLeft+r.clientWidth>=r.scrollWidth-8;n.style.opacity=end?0:1;n.style.pointerEvents=end?'none':'auto'}
   p.onclick=function(){r.scrollBy({left:-step(),behavior:'smooth'})};
   n.onclick=function(){r.scrollBy({left:step(),behavior:'smooth'})};
-  r.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+  r.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();r.querySelectorAll('img').forEach(function(i){if(!i.complete)i.addEventListener('load',upd)});window.addEventListener('load',upd);
 });
