@@ -7,3 +7,8 @@ document.querySelectorAll('.shotwrap').forEach(function(w){
   n.onclick=function(){r.scrollBy({left:step(),behavior:'smooth'})};
   r.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();r.querySelectorAll('img').forEach(function(i){if(!i.complete)i.addEventListener('load',upd)});window.addEventListener('load',upd);
 });
+document.querySelectorAll('.burger').forEach(function(b){
+  var n=document.getElementById('nav');
+  b.onclick=function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')};
+  n.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false')})});
+});

@@ -55,3 +55,32 @@ footer a{color:var(--mut)}footer a:hover{color:var(--tx)}
 html{scrollbar-width:thin;scrollbar-color:#3d5aa0 #0e1a33}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#0e1a33}
 ::-webkit-scrollbar-thumb{background:#3d5aa0;border-radius:8px;border:2px solid #0e1a33}::-webkit-scrollbar-thumb:hover{background:#5578c8}
+
+.burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;position:relative}
+.burger span,.burger span::before,.burger span::after{content:"";position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:var(--tx);transition:transform .2s,top .2s,opacity .2s}
+.burger span{top:22px}.burger span::before{left:0;right:0;top:-7px}.burger span::after{left:0;right:0;top:7px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+@media(max-width:760px){
+ .wrap{padding:0 16px}
+ header.top .wrap{position:relative}
+ .burger{display:block}
+ nav{display:none;position:absolute;left:0;right:0;top:100%;background:#182848;border-bottom:1px solid var(--line);padding:6px 16px 14px;box-shadow:0 18px 30px rgba(0,0,0,.35)}
+ nav.open{display:flex;flex-direction:column}
+ nav a{margin:0;padding:14px 4px;font-size:17px;color:var(--tx);border-bottom:1px solid var(--line)}
+ nav a:last-child{border-bottom:0}
+ .brand img{height:46px}
+ section{padding:44px 0}
+ h2.sec{font-size:24px}.sub{margin-bottom:22px}
+ .hero h1{font-size:34px}.hero p{font-size:17px}
+ .hero .btn{display:block;text-align:center;margin:0 0 10px}.hero .btn.ghost{margin-left:0}
+ .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+ .card{border-radius:14px}.card .body{padding:12px 12px 14px}
+ .card h3{font-size:16px}.card .tag{font-size:12px;margin-bottom:6px}
+ .card p{font-size:12.5px;line-height:1.45;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .badge{font-size:11px;padding:3px 8px}
+ .gh{grid-template-columns:96px 1fr;gap:16px;padding:32px 0 24px}.gh img{width:96px;height:96px;border-radius:22px}
+ .gh h1{font-size:28px}.gh .btn{display:inline-block;padding:11px 16px;font-size:15px;margin:0 8px 8px 0}.gh .btn.ghost{margin-left:0}
+ .shots img{height:300px}.shots.land img{height:200px}.arr{display:none}
+}
